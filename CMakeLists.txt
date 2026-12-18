@@ -201,14 +201,21 @@ target_include_directories(
 # PUBLIC means they will be linked also to the targets that depend on this
 # library, INTERFACE means they will be linked only to the targets that depend
 # on this library.
+# MCFCplex is in a library of its own, which links CPLEX, so that whoever
+# uses only the other solvers does not need CPLEX.
 if (MCFClass_USE_CPLEX)
     message(STATUS "${modName}: CPLEX found, configuring MCFCplex")
 
-    target_sources(${modName} PRIVATE MCFCplex/MCFCplex.C)
+    add_library(MCFCplex)
+    set_target_properties(MCFCplex PROPERTIES
+            VERSION ${PROJECT_VERSION}
+            SOVERSION ${soVersion})
+    target_sources(MCFCplex PRIVATE MCFCplex/MCFCplex.C)
     target_include_directories(
-            ${modName} PUBLIC
+            MCFCplex PUBLIC
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/MCFCplex>)
-    target_link_libraries(${modName} PUBLIC CPLEX::Cplex)
+    target_link_libraries(MCFCplex PUBLIC ${modName} CPLEX::Cplex)
+    add_library(${modNamespace}::MCFCplex ALIAS MCFCplex)
 endif ()
 
 # This alias is defined so that executables in this same project can use
@@ -245,6 +252,11 @@ install(FILES
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${modNamespace})
 
 if (MCFClass_USE_CPLEX)
+    install(TARGETS MCFCplex
+            EXPORT ${modName}Targets
+            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} # .dll
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} # .so .dylib
+            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}) # .lib
     install(FILES
             ${CMAKE_CURRENT_SOURCE_DIR}/MCFCplex/MCFCplex.h
             DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${modNamespace})

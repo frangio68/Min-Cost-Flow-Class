@@ -143,6 +143,10 @@ find_package(MCFClass)
 target_link_libraries(<my_target> MCFClass::MCFClass)
 ```
 
+  `MCFCplex` is in a library of its own, `MCFClass::MCFCplex`, which links
+  `MCFClass::MCFClass` and CPLEX, so that only whoever uses `MCFCplex` needs
+  CPLEX.
+
 - If you use the `MCFClass` project inside some other project that already
   properly defines the `*_ROOT` values, you can avoid them being read by
   setting the option `MCFClass_READ_PATHS` to `OFF`, e.g., by adding
