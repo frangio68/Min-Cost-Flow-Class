@@ -110,11 +110,11 @@ using namespace MCFClass_di_unipi_it;
 /*--------------------------------------------------------------------------*/
 
 #if( QUADRATICCOST == 0 )
- static const char DELETED  = -2;  // ident for deleted arcs
- static const char CLOSED   = -1;  // ident for closed arcs
- static const char BASIC    =  0;  // ident for basis arcs
- static const char AT_LOWER =  1;  // ident for arcs in L
- static const char AT_UPPER =  2;  // ident for arcs in U
+ static const signed char DELETED  = -2;  // ident for deleted arcs
+ static const signed char CLOSED   = -1;  // ident for closed arcs
+ static const signed char BASIC    =  0;  // ident for basis arcs
+ static const signed char AT_LOWER =  1;  // ident for arcs in L
+ static const signed char AT_UPPER =  2;  // ident for arcs in U
 #endif
 
 /* These macros will be used by method MemAllocCandidateList() to set the

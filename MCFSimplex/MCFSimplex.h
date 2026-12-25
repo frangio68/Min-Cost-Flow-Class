@@ -543,7 +543,7 @@ class MCFSimplex: public MCFClass
   #if( QUADRATICCOST )
    CNumber quadraticCost; // arc quadratic cost
   #else
-   char ident;            // if arc is deleted, closed, in T, L, or U
+   signed char ident;     // if arc is deleted, closed, in T, L, or U
   #endif
 
   FNumber upper;          // arc upper bound
@@ -558,7 +558,7 @@ class MCFSimplex: public MCFClass
   #if( QUADRATICCOST )
    CNumber quadraticCost; // arc quadratic cost
   #else
-   char ident;            // if arc is deleted, closed, in T, in L, or in U
+   signed char ident;     // if arc is deleted, closed, in T, in L, or in U
   #endif
 
   FNumber upper;          // arc upper bound
